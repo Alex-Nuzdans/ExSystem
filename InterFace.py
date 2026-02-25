@@ -25,7 +25,7 @@ class InterFace:
                     engine.add_fact(SymptomFact(simptom_id,True))
                     break
                 elif answer in ['нет', 'no', 'n','not']:
-                    engine.add_fact(Fact(f"symptom_{simptom_id}",False))
+                    engine.add_fact(SymptomFact(f"symptom_{simptom_id}",False))
                     break
                 else:
                     print("Пожалуйста, ответьте 'да' или 'нет'")

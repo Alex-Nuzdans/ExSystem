@@ -33,7 +33,9 @@ class DiagnosisSystem:
             bsod_code = facts.get('symptom_bsod_code')
             if bsod_code and bsod_code.value == 'MEMORY_MANAGEMENT':
                 return HypothesisFact('ram', 'faulty', 0.9)
-            return None
+            elif bsod_code:
+                return HypothesisFact('ram', 'faulty', 0.6)
+            return HypothesisFact('ram', 'faulty', 0.5)
 
         @self.engine.rule(
             condition=['symptom_artifacts'],

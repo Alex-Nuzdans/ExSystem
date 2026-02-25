@@ -1,4 +1,3 @@
-
 from Fact import Fact
 class Engine:
     def __init__(self):

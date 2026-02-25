@@ -30,7 +30,14 @@ class Engine:
             for rule in self.rules:
                 if rule['fired']:
                     continue
-                conditions_met = all(cound in self.facts for cound in rule['condition'])
+                conditions_met = True
+                for condition in rule['condition']:
+                    if condition not in self.facts:
+                        conditions_met = False
+                        break
+                    if hasattr(self.facts[condition], 'value') and self.facts[condition].value is False:
+                        conditions_met = False
+                        break
                 if conditions_met:
                     new_fact=rule['function'](self.facts)
                     if new_fact and new_fact.name not in self.facts:
